@@ -27,4 +27,15 @@ public class AggregatorTest {
         agr.addValue(val);
         assertThat(agr.getSum()).isEqualTo(val * 2);
     }
+
+    @Test
+    public void testReset() {
+        Aggregator agr = new Aggregator();
+        agr.addValue(10);
+        assertThat(agr.getSum()).isEqualTo(10);
+
+        agr.reset();
+
+        assertThat(agr.getSum()).isZero();
+    }
 }
